@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-100 min-h-screen">
-    <nav class="bg-white shadow-md">
+    <nav class="bg-white shadow-md print:hidden">
         <div class="max-w-7xl mx-auto px-4">
             <div class="flex flex-col gap-3 py-4 md:flex-row md:justify-between md:items-center">
                 <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -48,7 +48,7 @@
     </nav>
 
     @if (session('success'))
-        <div class="max-w-7xl mx-auto mt-4 px-4">
+        <div class="max-w-7xl mx-auto mt-4 px-4 print:hidden">
             <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
                 {{ session('success') }}
             </div>
@@ -56,7 +56,7 @@
     @endif
 
     @if ($errors->any())
-        <div class="max-w-7xl mx-auto mt-4 px-4">
+        <div class="max-w-7xl mx-auto mt-4 px-4 print:hidden">
             <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
                 <ul>
                     @foreach ($errors->all() as $error)

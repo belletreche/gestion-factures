@@ -4,7 +4,7 @@
 @section('content')
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold">Fournisseurs</h1>
-        @if (auth()->user()->hasRole('ROLE_ADMIN'))
+        @if (auth()->user()->hasAnyRole(['ROLE_ADMIN', 'ROLE_FACTURE']))
             <a href="{{ route('suppliers.create') }}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
                 Nouveau Fournisseur
             </a>
@@ -31,7 +31,7 @@
                         <td class="px-6 py-4 whitespace-nowrap">{{ $supplier->invoices_count ?? $supplier->invoices()->count() }}</td>
                         <td class="px-6 py-4 whitespace-nowrap space-x-2">
                             <a href="{{ route('suppliers.show', $supplier) }}" class="text-blue-600 hover:text-blue-900">Voir</a>
-                            @if (auth()->user()->hasRole('ROLE_ADMIN'))
+                            @if (auth()->user()->hasAnyRole(['ROLE_ADMIN', 'ROLE_FACTURE']))
                                 <a href="{{ route('suppliers.edit', $supplier) }}" class="text-yellow-600 hover:text-yellow-900">Modifier</a>
                                 <form action="{{ route('suppliers.destroy', $supplier) }}" method="POST" class="inline">
                                     @csrf

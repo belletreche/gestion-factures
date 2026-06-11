@@ -11,6 +11,8 @@ class AdminUserSeeder extends Seeder
     public function run(): void
     {
         $adminRole = Role::where('name', 'ROLE_ADMIN')->first();
+        $factureRole = Role::where('name', 'ROLE_FACTURE')->first();
+        $secretaireRole = Role::where('name', 'ROLE_SECRETAIRE')->first();
         $userRole = Role::where('name', 'ROLE_USER')->first();
 
         User::updateOrCreate(
@@ -19,6 +21,24 @@ class AdminUserSeeder extends Seeder
                 'name' => 'Administrateur',
                 'password' => bcrypt('password'),
                 'role_id' => $adminRole?->id,
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'gestionnaire@example.com'],
+            [
+                'name' => 'Gestionnaire Factures',
+                'password' => bcrypt('password'),
+                'role_id' => $factureRole?->id,
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'secretaire@example.com'],
+            [
+                'name' => 'Secrétaire',
+                'password' => bcrypt('password'),
+                'role_id' => $secretaireRole?->id,
             ]
         );
 

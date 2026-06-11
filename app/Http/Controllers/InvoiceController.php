@@ -6,6 +6,7 @@ use App\Http\Requests\StoreInvoiceRequest;
 use App\Http\Requests\UpdateInvoiceRequest;
 use App\Models\Invoice;
 use App\Models\Supplier;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class InvoiceController extends Controller
@@ -94,5 +95,28 @@ class InvoiceController extends Controller
 
         return to_route('invoices.index')
             ->with('success', 'Facture supprimée avec succès.');
+    }
+
+    public function uploadScan(Request $request, Invoice $invoice)
+    {
+        $request->validate([
+            'file' => ['required', 'file', 'mimes:pdf', 'max:10240'],
+        ]);
+
+        if ($invoice->file_path) {
+            Storage::disk('public')->delete($invoice->file_path);
+        }
+
+        $filePath = $request->file('file')->storeAs(
+            'invoices/' . now()->year,
+            time() . '_' . $request->file('file')->getClientOriginalName(),
+            'public'
+        );
+
+        $invoice->update([
+            'file_path' => $filePath,
+        ]);
+
+        return back()->with('success', 'Document numérisé (scan) enregistré avec succès.');
     }
 }

@@ -40,4 +40,9 @@ class User extends Authenticatable
     {
         return $this->role?->name === $name;
     }
+
+    public function hasAnyRole(array $names): bool
+    {
+        return in_array($this->role?->name, $names, true);
+    }
 }

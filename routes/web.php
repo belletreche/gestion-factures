@@ -30,10 +30,18 @@ Route::middleware('auth')->group(function () {
     Route::resource('suppliers', SupplierController::class)->only(['index', 'show'])->whereNumber('supplier');
     Route::resource('invoices', InvoiceController::class)->only(['index', 'show'])->whereNumber('invoice');
 
-    Route::middleware('role:ROLE_ADMIN')->group(function () {
+    Route::middleware('role:ROLE_ADMIN,ROLE_FACTURE')->group(function () {
         Route::resource('courriers', CourrierController::class)->except(['index', 'show']);
         Route::resource('suppliers', SupplierController::class)->except(['index', 'show']);
         Route::resource('invoices', InvoiceController::class)->except(['index', 'show']);
+    });
+
+    Route::middleware('role:ROLE_ADMIN,ROLE_FACTURE,ROLE_SECRETAIRE')->group(function () {
+        Route::post('/invoices/{invoice}/scan', [InvoiceController::class, 'uploadScan'])->name('invoices.scan');
+        Route::post('/courriers/{courrier}/scan', [CourrierController::class, 'uploadScan'])->name('courriers.scan');
+    });
+
+    Route::middleware('role:ROLE_ADMIN')->group(function () {
         Route::resource('users', UserController::class)->except(['show']);
     });
 });

@@ -5,7 +5,7 @@
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold">{{ $supplier->nom }}</h1>
         <div class="space-x-2">
-            @if (auth()->user()->hasRole('ROLE_ADMIN'))
+            @if (auth()->user()->hasAnyRole(['ROLE_ADMIN', 'ROLE_FACTURE']))
                 <a href="{{ route('suppliers.edit', $supplier) }}" class="bg-yellow-600 text-white px-4 py-2 rounded hover:bg-yellow-700">Modifier</a>
             @endif
             <a href="{{ route('suppliers.index') }}" class="text-gray-600 hover:text-gray-900">Retour</a>

@@ -4,7 +4,7 @@
 @section('content')
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold">Courriers</h1>
-        @if (auth()->user()->hasRole('ROLE_ADMIN'))
+        @if (auth()->user()->hasAnyRole(['ROLE_ADMIN', 'ROLE_FACTURE']))
             <a href="{{ route('courriers.create') }}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
                 Nouveau Courrier
             </a>
@@ -37,7 +37,7 @@
                         <td class="px-6 py-4 whitespace-nowrap">{{ $courrier->created_at->format('d/m/Y') }}</td>
                         <td class="px-6 py-4 whitespace-nowrap space-x-2">
                             <a href="{{ route('courriers.show', $courrier) }}" class="text-blue-600 hover:text-blue-900">Voir</a>
-                            @if (auth()->user()->hasRole('ROLE_ADMIN'))
+                            @if (auth()->user()->hasAnyRole(['ROLE_ADMIN', 'ROLE_FACTURE']))
                                 <a href="{{ route('courriers.edit', $courrier) }}" class="text-yellow-600 hover:text-yellow-900">Modifier</a>
                                 <form action="{{ route('courriers.destroy', $courrier) }}" method="POST" class="inline">
                                     @csrf

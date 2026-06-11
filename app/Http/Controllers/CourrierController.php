@@ -107,4 +107,27 @@ class CourrierController extends Controller
         return to_route('courriers.index')
             ->with('success', 'Courrier supprimé avec succès.');
     }
+
+    public function uploadScan(Request $request, Courrier $courrier)
+    {
+        $request->validate([
+            'file' => ['required', 'file', 'mimes:pdf', 'max:10240'],
+        ]);
+
+        if ($courrier->file_path) {
+            Storage::disk('public')->delete($courrier->file_path);
+        }
+
+        $filePath = $request->file('file')->storeAs(
+            'courriers/' . now()->year,
+            time() . '_' . $request->file('file')->getClientOriginalName(),
+            'public'
+        );
+
+        $courrier->update([
+            'file_path' => $filePath,
+        ]);
+
+        return back()->with('success', 'Document numérisé (scan) enregistré avec succès.');
+    }
 }
